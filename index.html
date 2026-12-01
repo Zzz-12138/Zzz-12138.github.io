@@ -14,36 +14,49 @@
   <meta name="author" content="Yuhan Zhao">
   <meta name="theme-color" content="#ffffff">
 
+  <link rel="canonical" href="https://zzz-12138.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zzz-12138.github.io/">
+  <meta property="og:image" content="https://zzz-12138.github.io/avatar.jpg">
   <meta property="og:title" content="Yuhan Zhao — Cryptographic Implementation Security">
   <meta property="og:description" content="Academic homepage of Yuhan Zhao, a Ph.D. candidate working on post-quantum cryptographic implementations, side-channel analysis, and hardware security.">
 
-  <title>Yuhan Zhao</title>
+  <title>Yuhan Zhao — Cryptographic Implementation Security</title>
 
   <style>
     /* ------------------------------------------------------------------
        Design system
-       Palette   near-black ink, two grays, one muted slate-blue link
-       Measure   840px shell; ~62-66 characters of running text
-       Rail      7rem metadata column shared by publications and education
-       Scale     root 17px; 2.05 / 1.12 / 1 / 0.9 / 0.85 / 0.82 rem
+       Type      serif (Charter family) for reading text and titles;
+                 system sans for labels, links, dates and headings
+       Palette   near-black ink, two grays, slate accent, one muted blue link
+       Measure   840px shell; lede held to ~70 characters
+       Rail      6.5rem label column shared by publications and education;
+                 labels sit on the first baseline of the entry they mark
+       Scale     root 17px (16px on phones); 2.35 / 1.06 / 1 / 0.94 / 0.84 / 0.78 rem
        ------------------------------------------------------------------ */
 
     :root {
       --ink: #1b1f23;
       --strong: #101418;
-      --muted: #5b6268;
-      --quiet: #6d757c;
-      --venue: #5c6b82;
+      --muted: #545b61;
+      --quiet: #6a7279;
+      --venue: #55647a;
       --link: #1f5f9c;
       --link-strong: #16497a;
+      --link-line: #1f5f9c59;
       --rule: #e0e5e9;
       --rule-edge: #cfd6dc;
       --paper: #ffffff;
+      --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --content: 840px;
-      --rail: 7rem;
+      --rail: 6.5rem;
       --rail-gap: 1.5rem;
-      --portrait: 180px;
+      --portrait: 8.75rem;
     }
 
     *,
@@ -61,29 +74,31 @@
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: var(--serif);
       font-size: 1rem;
-      line-height: 1.6;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
     a {
       color: var(--link);
-      text-decoration: none;
-      text-decoration-thickness: from-font;
-      text-underline-offset: 0.18em;
+      text-decoration: underline;
+      text-decoration-color: var(--link-line);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
     }
 
     a:hover {
       color: var(--link-strong);
-      text-decoration: underline;
+      text-decoration-color: currentColor;
     }
 
     a:focus-visible {
       outline: 2px solid var(--link);
       outline-offset: 2px;
-      border-radius: 1px;
+      border-radius: 2px;
       color: var(--link-strong);
+      text-decoration-color: currentColor;
     }
 
     .skip-link {
@@ -94,11 +109,19 @@
       padding: 0.5rem 0.8rem;
       background: var(--strong);
       color: #fff;
+      font-family: var(--sans);
       font-size: 0.85rem;
+      text-decoration: none;
     }
 
     .skip-link:focus {
       top: 1rem;
+    }
+
+    .skip-link:focus-visible {
+      color: #fff;
+      text-decoration: none;
+      outline-offset: 3px;
     }
 
     .container {
@@ -106,48 +129,134 @@
       margin-inline: auto;
     }
 
-    /* --- masthead ---------------------------------------------------- */
+    .nowrap {
+      white-space: nowrap;
+    }
 
-    header {
-      padding: 3rem 0 0.95rem;
+    /* --- masthead: name, standing, contact, portrait ------------------ */
+
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--portrait);
+      grid-template-areas:
+        "name    photo"
+        "role    photo"
+        "affil   photo"
+        "meta    photo"
+        "status  photo"
+        "contact photo";
+      column-gap: 2.5rem;
+      align-items: start;
+      padding: 3.1rem 0 1.5rem;
       border-bottom: 1px solid var(--rule-edge);
     }
 
-    .masthead {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.4rem 2rem;
-    }
-
     h1 {
-      margin: 0;
+      grid-area: name;
+      margin: 0 0 0.5rem;
       color: var(--strong);
-      font-size: 2.05rem;
-      font-weight: 600;
-      letter-spacing: -0.022em;
-      line-height: 1.15;
+      font-size: 2.35rem;
+      font-weight: 400;
+      letter-spacing: -0.012em;
+      line-height: 1.1;
     }
 
-    .profile-links {
+    .name-zh {
+      margin-left: 0.45rem;
+      color: var(--quiet);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 0.45em;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+
+    .role,
+    .affil,
+    .meta,
+    .status {
+      margin: 0;
+      font-family: var(--sans);
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+
+    .role,
+    .affil {
+      font-size: 0.94rem;
+    }
+
+    .role {
+      grid-area: role;
+      color: var(--strong);
+      font-weight: 500;
+    }
+
+    .affil {
+      grid-area: affil;
+    }
+
+    .meta {
+      grid-area: meta;
+      margin-top: 0.15rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .status {
+      grid-area: status;
+      color: var(--strong);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .contact {
+      grid-area: contact;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.2rem 1rem;
-      margin: 0;
+      gap: 0 1.4rem;
+      margin: 0.7rem 0 0;
       padding: 0;
       list-style: none;
-      font-size: 0.92rem;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .contact a,
+    .pub-links a {
+      display: inline-block;
+      padding-block: 0.2rem;
+    }
+
+    .portrait {
+      grid-area: photo;
+      display: block;
+      width: var(--portrait);
+      height: auto;
+      aspect-ratio: 1;
+      margin-top: 0.35rem;         /* meets the cap height of the name */
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      object-fit: cover;
     }
 
     /* --- sections ---------------------------------------------------- */
 
     main {
-      padding: 2.1rem 0 2.7rem;
+      padding: 1.7rem 0 2.8rem;
     }
 
     main:focus {
       outline: none;
+    }
+
+    .lede {
+      max-width: 36rem;
+      margin: 0 0 2.5rem;
+      font-size: 1.06rem;
+      line-height: 1.6;
+      text-wrap: pretty;
     }
 
     section + section {
@@ -155,84 +264,23 @@
     }
 
     h2 {
-      margin: 0 0 1.15rem;
+      margin: 0 0 1.2rem;
       padding-bottom: 0.4rem;
       border-bottom: 1px solid var(--rule);
-      color: var(--strong);
-      font-size: 1.12rem;
+      color: var(--venue);
+      font-family: var(--sans);
+      font-size: 0.98rem;
       font-weight: 600;
-      letter-spacing: -0.004em;
+      letter-spacing: 0.004em;
       line-height: 1.3;
     }
 
-    /* --- biography and portrait -------------------------------------- */
-
-    .intro {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) var(--portrait);
-      gap: 2.5rem;
-      align-items: start;
-    }
-
-    .bio p {
-      margin: 0 0 0.85rem;
-      text-wrap: pretty;
-    }
-
-    .bio p:last-child {
-      margin-bottom: 0;
-    }
-
-    .bio strong {
-      font-weight: 600;
-    }
-
-    .identity {
-      margin-top: 0.3rem;         /* drops the frame onto the cap height of the first bio line */
-      text-align: right;
-    }
-
-    .portrait {
-      display: block;
-      width: var(--portrait);
-      height: var(--portrait);
-      border: 1px solid var(--rule);
-      border-radius: 3px;
-      object-fit: cover;
-    }
-
-    .affiliation {
-      margin: 0.8rem 0 0;
-      color: var(--muted);
-      font-size: 0.85rem;
-      line-height: 1.5;
-    }
-
-    /* --- research interests ------------------------------------------ */
-
-    .interests {
-      margin: 0;
-      padding-left: 1.15rem;
-    }
-
-    .interests li {
-      margin: 0.26rem 0;
-      padding-left: 0.15rem;
-    }
-
-    .interests li::marker {
-      color: var(--quiet);
-    }
-
-    /* --- publications and education share one metadata rail ----------- */
+    /* --- publications and education share one label rail -------------- */
 
     .pub-list,
     .education {
       display: grid;
-      gap: 1.4rem;
-    }
-
-    .education {
+      gap: 1.45rem;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -242,16 +290,17 @@
     .edu {
       display: grid;
       grid-template-columns: var(--rail) minmax(0, 1fr);
-      gap: var(--rail-gap);
-      align-items: start;
+      column-gap: var(--rail-gap);
+      align-items: baseline;       /* label meets the first line, however the title wraps */
     }
 
     .pub-venue,
     .edu time {
       margin: 0;
-      font-size: 0.82rem;
+      font-family: var(--sans);
+      font-size: 0.78rem;
       font-variant-numeric: tabular-nums;
-      line-height: 1.77;            /* sets the label's baseline on the title's baseline */
+      line-height: 1.4;
       text-align: right;
       white-space: nowrap;
     }
@@ -259,7 +308,7 @@
     .pub-venue {
       color: var(--venue);
       font-weight: 600;
-      letter-spacing: 0.012em;
+      letter-spacing: 0.02em;
     }
 
     .edu time {
@@ -269,64 +318,74 @@
     }
 
     .pub-title,
-    .institution {
+    .institution,
+    .honor {
       margin: 0;
       color: var(--strong);
-      font-size: 1rem;
-      font-weight: 500;
-      letter-spacing: -0.004em;
-      line-height: 1.45;
+      font-size: 1.06rem;
+      font-weight: 400;
+      line-height: 1.4;
       overflow-wrap: break-word;
       text-wrap: pretty;
     }
 
+    .institution,
+    .honor {
+      font-size: 1rem;
+    }
+
     .pub-authors,
+    .pub-cite,
     .degree {
-      margin: 0.15rem 0 0;
+      margin: 0.18rem 0 0;
       color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.5;
+      font-size: 0.94rem;
+      line-height: 1.45;
       text-wrap: pretty;
     }
 
     .pub-authors strong {
       color: var(--ink);
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .pub-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.1rem 0.75rem;
-      margin: 0.22rem 0 0;
-      font-size: 0.87rem;
-    }
-
-    .pub-status {
-      color: var(--quiet);
+    .pub-cite {
+      margin-top: 0.06rem;
       font-style: italic;
     }
 
-    /* Brackets mark what is clickable; the publication status carries none. */
-    .profile-links a::before,
-    .pub-meta a::before {
-      content: "[";
-      color: var(--quiet);
-    }
-
-    .profile-links a::after,
-    .pub-meta a::after {
-      content: "]";
-      color: var(--quiet);
-    }
-
-    /* --- thesis ------------------------------------------------------- */
-
-    .thesis {
-      margin: 0;
-      max-width: 38rem;
+    .pub-note {
+      max-width: 34rem;
+      margin: 0.3rem 0 0;
+      color: var(--ink);
+      font-size: 0.94rem;
+      line-height: 1.45;
       text-wrap: pretty;
+    }
+
+    .pub-more {
+      margin: 1.3rem 0 0;
+      padding-left: calc(var(--rail) + var(--rail-gap));
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .pub-more a {
+      display: inline-block;
+      padding-block: 0.2rem;
+    }
+
+    .pub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.2rem;
+      margin: 0.2rem 0 0;
+      padding: 0;
+      list-style: none;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      line-height: 1.4;
     }
 
     /* --- footer ------------------------------------------------------- */
@@ -339,6 +398,7 @@
       padding: 1.05rem 0 2.4rem;
       border-top: 1px solid var(--rule-edge);
       color: var(--quiet);
+      font-family: var(--sans);
       font-size: 0.8rem;
     }
 
@@ -348,7 +408,6 @@
 
     footer a {
       color: var(--quiet);
-      text-decoration: underline;
       text-decoration-color: var(--rule-edge);
     }
 
@@ -358,48 +417,13 @@
       text-decoration-color: currentColor;
     }
 
-    /* --- tablet and below --------------------------------------------- */
-
     @media (max-width: 720px) {
-      header {
-        padding-top: 2.1rem;
-      }
-
-      main {
-        padding-top: 1.7rem;
-      }
-
-      section + section {
-        margin-top: 2.1rem;
-      }
-
-      .intro {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1.3rem;
-      }
-
-      .identity {
-        order: -1;
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        gap: 1.25rem;
-        align-items: center;
-        margin-top: 0;
-        text-align: left;
-      }
-
-      /* fluid below ~370px so the affiliation keeps its line breaks */
-      .portrait {
-        width: min(140px, 38vw);
-        height: min(140px, 38vw);
-      }
-
-      .affiliation {
-        margin: 0;
+      .contact li:first-child {
+        flex-basis: 100%;
       }
     }
 
-    /* --- phone: the rail folds above its entry ------------------------ */
+    /* --- phone: small portrait beside the name; the rail folds above --- */
 
     @media (max-width: 560px) {
       html {
@@ -410,21 +434,102 @@
         width: min(100% - 2rem, var(--content));
       }
 
+      .masthead {
+        grid-template-columns: minmax(0, 1fr) 3.75rem;
+        grid-template-areas:
+          "name    photo"
+          "role    photo"
+          "affil   affil"
+          "meta    meta"
+          "status  status"
+          "contact contact";
+        column-gap: 0.9rem;
+        padding: 1.6rem 0 0.9rem;
+      }
+
+      h1 {
+        margin-bottom: 0.25rem;
+        font-size: 1.9rem;
+      }
+
+      .portrait {
+        width: 3.75rem;
+        margin-top: 0.2rem;
+      }
+
+      .contact {
+        gap: 0 1.25rem;
+        margin-top: 0.35rem;
+      }
+
+      /* taller hit areas without changing the type size */
+      .contact a,
+      .pub-links a {
+        padding-block: 0.5rem;
+      }
+
+      main {
+        padding-top: 1.25rem;
+      }
+
+      .lede {
+        margin-bottom: 1.9rem;
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+
+      section + section {
+        margin-top: 2.1rem;
+      }
+
+      h2 {
+        margin-bottom: 1rem;
+      }
+
       .pub,
       .edu {
         grid-template-columns: minmax(0, 1fr);
-        gap: 0.2rem;
+        row-gap: 0.1rem;
       }
 
-      .pub-list,
+      .pub-list {
+        gap: 1rem;
+      }
+
       .education {
-        gap: 1.5rem;
+        gap: 1.25rem;
       }
 
       .pub-venue,
       .edu time {
-        line-height: 1.5;
         text-align: left;
+      }
+
+      .pub-title {
+        font-size: 1.04rem;
+      }
+
+      .pub-authors,
+      .pub-cite,
+      .degree {
+        font-size: 0.92rem;
+      }
+
+      .pub-links {
+        margin-top: 0;
+      }
+
+      .pub-note {
+        font-size: 0.92rem;
+      }
+
+      .pub-more {
+        margin-top: 1.1rem;
+        padding-left: 0;
+      }
+
+      .pub-more a {
+        padding-block: 0.5rem;
       }
 
       footer {
@@ -451,7 +556,7 @@
         width: 100%;
       }
 
-      header {
+      .masthead {
         padding-top: 0;
       }
 
@@ -474,15 +579,17 @@
         break-inside: avoid;
       }
 
-      .affiliation,
+      .affil,
+      .meta,
       .pub-authors,
+      .pub-cite,
       .degree,
-      .pub-venue {
+      .pub-venue,
+      h2 {
         color: #333;
       }
 
       .edu time,
-      .pub-status,
       footer {
         color: #444;
       }
@@ -504,6 +611,9 @@
       "name": "Nanjing University of Science and Technology"
     },
     "email": "mailto:yhzhao96@njust.edu.cn",
+    "sameAs": [
+      "https://orcid.org/0000-0003-4792-0464"
+    ],
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Nanjing",
@@ -524,53 +634,31 @@
 <body>
   <a class="skip-link" href="#content">Skip to main content</a>
 
-  <header class="container">
-    <div class="masthead">
-      <h1>Yuhan Zhao</h1>
-      <ul class="profile-links">
-        <li><a href="mailto:yhzhao96@njust.edu.cn">Email</a></li>
-        <li><a href="Yuhan-Zhao-CV.pdf" aria-label="English academic curriculum vitae (PDF)">CV (English)</a></li>
-      </ul>
-    </div>
+  <header class="container masthead">
+    <h1>Yuhan Zhao <span class="name-zh" lang="zh-CN">赵禹涵</span></h1>
+    <p class="role">Ph.D. Candidate in Cyberspace Security</p>
+    <p class="affil">Nanjing University of Science and Technology</p>
+    <p class="meta">
+      <span class="nowrap">Advised by Prof. Yongbin Zhou</span> <span class="nowrap">and Prof. Wei Cheng</span><br>
+      Expected graduation: June 2027
+    </p>
+    <p class="status">On the job market in 2027</p>
+    <ul class="contact">
+      <li><a href="mailto:yhzhao96@njust.edu.cn" aria-label="Email yhzhao96@njust.edu.cn">yhzhao96@njust.edu.cn</a></li>
+      <li><a href="Yuhan-Zhao-CV.pdf" aria-label="CV (English), PDF">CV (English)</a></li>
+      <li><a href="https://orcid.org/0000-0003-4792-0464" aria-label="ORCID 0000-0003-4792-0464">ORCID</a></li>
+    </ul>
+    <img class="portrait" src="avatar.jpg" width="640" height="640" alt="Portrait of Yuhan Zhao">
   </header>
 
   <main id="content" class="container" tabindex="-1">
-    <section class="intro" aria-label="Profile">
-      <div class="bio">
-        <p>
-          I am a Ph.D. candidate in Cyberspace Security at
-          <strong>Nanjing University of Science and Technology</strong>,
-          advised by Prof. Yongbin Zhou and Prof. Wei Cheng.
-          I expect to graduate in June 2027.
-        </p>
-        <p>
-          My research focuses on the implementation security of post-quantum
-          and conventional public-key cryptography, particularly ML-DSA and
-          ECDSA on embedded devices. My work spans side-channel attacks,
-          leakage analysis, and countermeasure design, optimization, and evaluation.
-          I also develop analysis tools and integrate research methods into
-          experimental testbeds.
-        </p>
-      </div>
-
-      <div class="identity">
-        <img class="portrait" src="avatar.jpg" width="180" height="180" alt="Portrait of Yuhan Zhao">
-        <p class="affiliation">
-          Ph.D. Candidate<br>
-          Cyberspace Security<br>
-          Nanjing, China
-        </p>
-      </div>
-    </section>
-
-    <section aria-labelledby="interests-heading">
-      <h2 id="interests-heading">Research Interests</h2>
-      <ul class="interests">
-        <li>Post-quantum cryptographic implementation security</li>
-        <li>Side-channel analysis and leakage modeling</li>
-        <li>Hardware security and embedded security evaluation</li>
-      </ul>
-    </section>
+    <p class="lede">
+      I study the implementation security of post-quantum and conventional
+      public-key cryptography, particularly ML-DSA and ECDSA on embedded devices.
+      My work spans side-channel attacks, leakage analysis, and countermeasure
+      design and evaluation, and I build these methods into analysis tools
+      and testbeds.
+    </p>
 
     <section aria-labelledby="publications-heading">
       <h2 id="publications-heading">Selected Publications</h2>
@@ -578,36 +666,65 @@
         <article class="pub">
           <p class="pub-venue">CCS&rsquo;26</p>
           <div>
-            <h3 class="pub-title">When Module Lattice Leaks: Horizontal Fusion Attacks on ML-DSA Implementation</h3>
+            <h3 class="pub-title">When Module Lattice Leaks: Horizontal Fusion Attacks on <span class="nowrap">ML-DSA</span> Implementation</h3>
             <p class="pub-authors"><strong>Yuhan Zhao</strong>, Dalin He, Wei Cheng, Yuejun Liu, Jingdian Ming, and Yongbin Zhou</p>
-            <p class="pub-meta">
-              <span class="pub-status">ACM CCS 2026, pp. 1700&ndash;1714</span>
-              <a href="https://doi.org/10.1145/3830454.3846766" aria-label="ACM paper: When Module Lattice Leaks: Horizontal Fusion Attacks on ML-DSA Implementation">ACM paper</a>
-              <a href="https://eprint.iacr.org/2026/1904" aria-label="Full version: When Module Lattice Leaks: Horizontal Fusion Attacks on ML-DSA Implementation">full version</a>
-              <a href="https://doi.org/10.5281/zenodo.22538275" aria-label="Zenodo dataset: When Module Lattice Leaks: Horizontal Fusion Attacks on ML-DSA Implementation">Zenodo dataset</a>
-            </p>
+            <p class="pub-cite">ACM CCS 2026, pp. 1700&ndash;1714</p>
+            <p class="pub-note">The attacks need at least 70% fewer signatures than the compared methods on unprotected implementations, and at least 50% fewer under masking.</p>
+            <ul class="pub-links">
+              <li><a href="https://doi.org/10.1145/3830454.3846766" aria-label="ACM paper: When Module Lattice Leaks: Horizontal Fusion Attacks on ML-DSA Implementation">ACM paper</a></li>
+              <li><a href="https://eprint.iacr.org/2026/1904" aria-label="Full version: When Module Lattice Leaks: Horizontal Fusion Attacks on ML-DSA Implementation">Full version</a></li>
+              <li><a href="https://doi.org/10.5281/zenodo.22538275" aria-label="Zenodo dataset: When Module Lattice Leaks: Horizontal Fusion Attacks on ML-DSA Implementation">Zenodo dataset</a></li>
+            </ul>
           </div>
         </article>
 
         <article class="pub">
           <p class="pub-venue">ISCAS&rsquo;26</p>
           <div>
-            <h3 class="pub-title">Deep Learning-based Public Template Attack against ML-DSA on ARM Microcontrollers</h3>
+            <h3 class="pub-title">Deep Learning-based Public Template Attack against <span class="nowrap">ML-DSA</span> on ARM Microcontrollers</h3>
             <p class="pub-authors"><strong>Yuhan Zhao</strong>, Zehua Qiao, Wei Cheng, Yuejun Liu, and Yongbin Zhou</p>
-            <p class="pub-meta">
-              <a href="https://doi.org/10.1109/ISCAS66217.2026.11562127" aria-label="Paper: Deep Learning-based Public Template Attack against ML-DSA on ARM Microcontrollers">paper</a>
-            </p>
+            <p class="pub-cite">IEEE ISCAS 2026, pp. 420&ndash;424</p>
+            <ul class="pub-links">
+              <li><a href="https://doi.org/10.1109/ISCAS66217.2026.11562127" aria-label="Paper: Deep Learning-based Public Template Attack against ML-DSA on ARM Microcontrollers">Paper</a></li>
+              <li><a href="papers/iscas2026.pdf" aria-label="Accepted manuscript (PDF): Deep Learning-based Public Template Attack against ML-DSA on ARM Microcontrollers">Accepted manuscript</a></li>
+            </ul>
           </div>
         </article>
 
         <article class="pub">
           <p class="pub-venue">DATE&rsquo;26</p>
           <div>
-            <h3 class="pub-title">Rejection Matters: Efficient Non-Profiling Side-Channel Attack on ML-DSA via Exploiting Public Templates</h3>
+            <h3 class="pub-title">Rejection Matters: Efficient Non-Profiling Side-Channel Attack on <span class="nowrap">ML-DSA</span> via Exploiting Public Templates</h3>
             <p class="pub-authors"><strong>Yuhan Zhao</strong>, Wei Cheng, Zehua Qiao, Yuejun Liu, and Yongbin Zhou</p>
-            <p class="pub-meta">
-              <a href="https://doi.org/10.23919/DATE69613.2026.11539074" aria-label="Paper: Rejection Matters: Efficient Non-Profiling Side-Channel Attack on ML-DSA via Exploiting Public Templates">paper</a>
-            </p>
+            <p class="pub-cite">DATE 2026, pp. 1&ndash;7</p>
+            <ul class="pub-links">
+              <li><a href="https://doi.org/10.23919/DATE69613.2026.11539074" aria-label="Paper: Rejection Matters: Efficient Non-Profiling Side-Channel Attack on ML-DSA via Exploiting Public Templates">Paper</a></li>
+              <li><a href="https://eprint.iacr.org/2026/056" aria-label="Full version on IACR ePrint: Rejection Matters: Efficient Non-Profiling Side-Channel Attack on ML-DSA via Exploiting Public Templates">Full version</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="pub">
+          <p class="pub-venue">ISCAS&rsquo;25</p>
+          <div>
+            <h3 class="pub-title">Efficient CNN-Based Side-Channel Attacks on Dilithium without Device Access</h3>
+            <p class="pub-authors">Zehua Qiao, Yuejun Liu, Yongbin Zhou, <strong>Yuhan Zhao</strong>, Hao Yuan, and Dixiao Du</p>
+            <p class="pub-cite">IEEE ISCAS 2025, pp. 1&ndash;5</p>
+            <ul class="pub-links">
+              <li><a href="https://doi.org/10.1109/iscas56072.2025.11043271" aria-label="Paper: Efficient CNN-Based Side-Channel Attacks on Dilithium without Device Access">Paper</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="pub">
+          <p class="pub-venue">TrustCom&rsquo;24</p>
+          <div>
+            <h3 class="pub-title">Attacking High-order Masked Cryptosystem via Deep Learning-based Side-Channel Analysis</h3>
+            <p class="pub-authors">Zelong Zhang, Wei Cheng, Yongbin Zhou, Zehua Qiao, <strong>Yuhan Zhao</strong>, and Jian Weng</p>
+            <p class="pub-cite">IEEE TrustCom 2024, pp. 699&ndash;706</p>
+            <ul class="pub-links">
+              <li><a href="https://doi.org/10.1109/TrustCom63139.2024.00109" aria-label="Paper: Attacking High-order Masked Cryptosystem via Deep Learning-based Side-Channel Analysis">Paper</a></li>
+            </ul>
           </div>
         </article>
 
@@ -616,12 +733,14 @@
           <div>
             <h3 class="pub-title">Single Trace Is All It Takes: Efficient Side-Channel Attack on Dilithium</h3>
             <p class="pub-authors">Zehua Qiao, Yuejun Liu, Yongbin Zhou, <strong>Yuhan Zhao</strong>, and Shuyi Chen</p>
-            <p class="pub-meta">
-              <a href="https://eprint.iacr.org/2024/512" aria-label="Paper: Single Trace Is All It Takes: Efficient Side-Channel Attack on Dilithium">paper</a>
-            </p>
+            <p class="pub-cite">Cryptology ePrint Archive, Report 2024/512</p>
+            <ul class="pub-links">
+              <li><a href="https://eprint.iacr.org/2024/512" aria-label="Paper: Single Trace Is All It Takes: Efficient Side-Channel Attack on Dilithium">Paper</a></li>
+            </ul>
           </div>
         </article>
       </div>
+      <p class="pub-more"><a href="Yuhan-Zhao-CV.pdf" aria-label="Full publication list in the CV (PDF)">Full publication list in the CV</a></p>
     </section>
 
     <section aria-labelledby="education-heading">
@@ -639,6 +758,7 @@
           <div>
             <p class="institution">Qilu University of Technology (Shandong Academy of Sciences)</p>
             <p class="degree">M.Eng., Computer Application Technology &middot; Jinan, Shandong</p>
+            <p class="degree">Thesis: <a href="https://d.wanfangdata.com.cn/thesis/ChhUaGVzaXNOZXdTMjAyNDA5MjAxNTE3MjUSCUQwMjY5OTc3MBoINzJ6ZHFxcHM%3D"><i>Research on Edge Caching Strategy Based on Content Popularity Prediction</i></a></p>
           </div>
         </li>
         <li class="edu">
@@ -651,13 +771,22 @@
       </ul>
     </section>
 
-    <section aria-labelledby="thesis-heading">
-      <h2 id="thesis-heading">Thesis</h2>
-      <p class="thesis">
-        My master&rsquo;s thesis,
-        <a href="https://d.wanfangdata.com.cn/thesis/ChhUaGVzaXNOZXdTMjAyNDA5MjAxNTE3MjUSCUQwMjY5OTc3MBoINzJ6ZHFxcHM%3D"><i>Research on Edge Caching Strategy Based on Content Popularity Prediction</i></a>,
-        was completed in 2022.
-      </p>
+    <section aria-labelledby="honors-heading">
+      <h2 id="honors-heading">Selected Honors</h2>
+      <ul class="education">
+        <li class="edu">
+          <time datetime="2024">2024</time>
+          <div>
+            <p class="honor">Second Prize, 9th National College Cryptography and Mathematics Challenge</p>
+          </div>
+        </li>
+        <li class="edu">
+          <time datetime="2020">2020 &ndash; 2021</time>
+          <div>
+            <p class="honor">National Graduate Scholarship, awarded in two consecutive years</p>
+          </div>
+        </li>
+      </ul>
     </section>
   </main>
 
